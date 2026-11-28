@@ -21,7 +21,9 @@ jobs:
           python -m pip install Flask pytest ruff
 
       - name: Lint
+        working-directory: viikko5
         run: ruff check .
 
       - name: Test
+        working-directory: viikko5
         run: python -m pytest
