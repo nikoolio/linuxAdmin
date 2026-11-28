@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 
 
 def create_app():
@@ -13,5 +13,15 @@ def create_app():
     @app.get("/viikko5/health")
     def health():
         return jsonify(commit=os.environ.get("GIT_COMMIT_SHA", "local"))
+
+    @app.post("/viikko5/chat")
+    def chat():
+        data = request.get_json(silent=True) or {}
+        message = data.get("message", "").strip()
+
+        if not message:
+            return jsonify(error="Kirjoita ensin viesti."), 400
+
+        return jsonify(reply=f"Sain viestisi: {message}")
 
     return app
