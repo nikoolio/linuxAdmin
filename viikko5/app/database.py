@@ -21,7 +21,7 @@ def save_message(message: str, role: str) -> None:
         with connection.cursor() as cursor:
             cursor.execute(
                 """
-                INSERT INTO messages (`timestamp`, message, role)
+                INSERT INTO messages (`time`, message, role)
                 VALUES (CURRENT_TIMESTAMP, %s, %s)
                 """,
                 (message, role),
