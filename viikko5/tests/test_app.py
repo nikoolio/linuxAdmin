@@ -18,6 +18,7 @@ def test_health():
 
 def test_chat_reply(monkeypatch):
     monkeypatch.setattr("app.ask_model", lambda message: "Testivastaus")
+    monkeypatch.setattr("app.save_message", lambda message, role: None)
 
     client = create_app().test_client()
     response = client.post(
