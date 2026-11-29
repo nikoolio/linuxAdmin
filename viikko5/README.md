@@ -18,12 +18,19 @@ Sovelluspalvelu suoritetaan omalla Linux-käyttäjällä viikko5 ja ryhmällä v
 deploy-käyttäjä on erillinen käyttöönottotili, eikä sovelluspalvelu pyöri sen tunnuksilla.
 
 Mariadb:hen loin käyttäjän chatbot localhostiin ja annoin sille ainoastaan insert- ja select-oikeudet, jotta botti voi tallentaa tietokantaan ja hakea tietokannasta viestihistorian.
+
 MariaDB [(none)]> show grants for 'chatbot'@'localhost';
+
 +----------------------------------------------------------------------------------------------------------------+
+
 | Grants for chatbot@localhost                                                                                   |
+
 +----------------------------------------------------------------------------------------------------------------+
+
 | GRANT USAGE ON *.* TO `chatbot`@`localhost` IDENTIFIED BY PASSWORD XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX         |
+
 | GRANT SELECT, INSERT ON `chat`.`messages` TO `chatbot`@`localhost`                                             |
+
 +----------------------------------------------------------------------------------------------------------------+
 
 tämä osoittaa, että tilillä on oikeus vain tiettyyn tauluun tietyssä kannassa, ei kaikkiin kantoihin ja tauluihin.
