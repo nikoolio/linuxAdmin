@@ -1,6 +1,5 @@
 from app import create_app
 
-
 def test_home_page():
     client = create_app().test_client()
     response = client.get("/viikko5/")
@@ -16,7 +15,9 @@ def test_health():
     assert response.status_code == 200
     assert response.json["commit"] == "local"
 
-def test_chat_reply():
+def test_chat_reply(monkeypatch):
+    monkeypatch.setattr("app.ask_model", lambda message: "Testivastaus")
+
     client = create_app().test_client()
     response = client.post(
         "/viikko5/chat",
@@ -24,4 +25,4 @@ def test_chat_reply():
     )
 
     assert response.status_code == 200
-    assert response.json["reply"] == "Sain viestisi: Hei"
+    assert response.json["reply"] == "Testivastaus"

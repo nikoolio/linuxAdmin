@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install Flask pytest ruff
+          python -m pip install -r viikko5/requirements.txt ruff
 
       - name: Lint
         working-directory: viikko5

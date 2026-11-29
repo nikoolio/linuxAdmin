@@ -2,6 +2,8 @@ import os
 
 from flask import Flask, jsonify, render_template, request
 
+from .model import ask_model
+import requests
 
 def create_app():
     app = Flask(__name__, template_folder="../templates")
@@ -22,6 +24,11 @@ def create_app():
         if not message:
             return jsonify(error="Kirjoita ensin viesti."), 400
 
-        return jsonify(reply=f"Sain viestisi: {message}")
+        try:
+            reply = ask_model(message)
+        except requests.RequestException:
+            return jsonify(error="Mallipalveluun ei saatu yhteyttä."), 502
+
+        return jsonify(reply=reply)
 
     return app
