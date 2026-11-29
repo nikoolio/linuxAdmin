@@ -1,9 +1,10 @@
 import os
 
+import requests
 from flask import Flask, jsonify, render_template, request
 
 from .model import ask_model
-import requests
+
 
 def create_app():
     app = Flask(__name__, template_folder="../templates")

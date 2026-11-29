@@ -1,5 +1,6 @@
 from app import create_app
 
+
 def test_home_page():
     client = create_app().test_client()
     response = client.get("/viikko5/")
